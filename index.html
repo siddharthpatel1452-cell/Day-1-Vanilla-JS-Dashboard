@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTrack | Project Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <h2>DevTrack<span>.</span></h2>
+        <p>Project Management Dashboard</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">WORKSPACE OVERVIEW</p>
+                <h1>Manage your tasks</h1>
+                <p>Track your progress and stay productive.</p>
+            </div>
+            <button id="addTaskBtn" class="add-btn">+ Add Task</button>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressTasks">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </article>
+        </section>
+
+        <section class="task-section">
+            <div class="section-title">
+                <h2>My Tasks</h2>
+                <span id="taskCount">0 tasks</span>
+            </div>
+
+            <div class="controls">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                >
+
+                <select id="statusFilter" aria-label="Filter tasks by status">
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+            <p id="emptyMessage" class="empty-message" hidden>
+                No matching tasks found.
+            </p>
+        </section>
+
+        <section class="add-task-section" id="addTaskSection" hidden>
+            <h2>Add a New Task</h2>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter task title"
+                    required
+                    maxlength="80"
+                >
+
+                <select id="taskStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit" class="add-btn">Save Task</button>
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 DevTrack. Built with HTML, CSS and Vanilla JavaScript.</p>
+    </footer>
+
+</body>
+</html>
